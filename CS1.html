@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Ingreso</title>
+  <style>
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    input[type="file"] { display: block; margin: 5px auto; }
+    button { padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <h2>Control de Ingreso</h2>
+  <table id="tabla-citas">
+    <thead>
+      <tr>
+        <th>Placa</th>
+        <th>Transportadora</th>
+        <th>Conductor</th>
+        <th>Fotos</th>
+        <th>Ingreso</th>
+      </tr>
+    </thead>
+    <tbody id="citas-body">
+      <tr>
+        <td>ABC123</td>
+        <td>Translog</td>
+        <td>Juan Perez</td>
+        <td>
+          <input type="file" id="fotoContenedor-ABC123">
+          <input type="file" id="fotoPrecinto-ABC123">
+          <input type="file" id="fotoConductor-ABC123">
+        </td>
+        <td>
+          <button onclick="confirmarIngreso('ABC123')">Confirmar ingreso</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAGpefaI4KKoUzKbmAUp_QHH1QCJJon6Dg",
+      authDomain: "agendapatio-bd75e.firebaseapp.com",
+      projectId: "agendapatio-bd75e",
+      storageBucket: "agendapatio-bd75e.appspot.com",
+      messagingSenderId: "2629668570",
+      appId: "1:2629668570:web:13ac210ecf525e09a99fe3",
+      measurementId: "G-E6XPFLQVQR"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.confirmarIngreso = async (id) => {
+      console.log("⚙️ confirmarIngreso clic para cita:", id);
+      alert("Función disparada para cita " + id);
+
+      const f1Input = document.getElementById(`fotoContenedor-${id}`);
+      const f2Input = document.getElementById(`fotoPrecinto-${id}`);
+      const f3Input = document.getElementById(`fotoConductor-${id}`);
+
+      console.log("📂 Inputs:", f1Input, f2Input, f3Input);
+
+      const f1 = f1Input?.files[0];
+      const f2 = f2Input?.files[0];
+      const f3 = f3Input?.files[0];
+
+      console.log("Archivos detectados:", f1, f2, f3);
+
+      if (!f1 || !f2 || !f3) {
+        alert("Debes subir las 3 fotos antes de confirmar ingreso.");
+        return;
+      }
+
+      // Simulación de actualización (puedes reemplazar esto con lógica real)
+      const ref = doc(db, "citas", id);
+      await updateDoc(ref, {
+        ingresoConfirmado: true,
+        horaIngreso: new Date().toISOString()
+      });
+
+      alert("Ingreso registrado correctamente para " + id);
+    };
+  </script>
+</body>
+</html>

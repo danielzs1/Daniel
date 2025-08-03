@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /> <!-- Caracteres -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/> <!--dispositivos moviles -->
+  <title>Daniel Zabala</title>  
+  <link rel="icon" type="image/x-icon" href="images/dz.png"> <!--favicon -->
+  <link rel="stylesheet" href="styles.css"> <!--CSS -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"> <!--Vinculo de inconos -->
+
+</head>
+<body>
+<header>
+  <div id="logo">
+    <img src="images/Daniel_Zabala__logo-removebg-preview.png" alt="logo">
+  </div>
+  <nav id="nav">
+    <a href="contact.html">Contacto</a>
+    <a href="CS1.html">Cursos</a>
+  </nav>
+  <div id="menu-toggle" onclick="toggleMenu()">
+    <i class="bx bx-menu"></i>
+  </div>
+</header>
+
+  <!-- ENVOLTORIO CON FONDO -->
+<div class="formulario-container">
+  <div id="sobreMi">
+    <h2>¿Quién es Daniel Zabala?</h2>
+    <p>
+      Soy un profesional con sólida experiencia en <strong>gestión empresarial</strong> y <strong>formación en inglés</strong>, comprometido con el desarrollo organizacional y personal de quienes confían en mis servicios.
+    </p>
+    <p>
+      Mi enfoque combina <strong>asesoría estratégica</strong> para empresas en implementación y mejora de <strong>Sistemas Integrados de Gestión (SIG)</strong>, junto con la enseñanza del <strong>idioma inglés</strong> adaptado al contexto profesional y corporativo.
+    </p>
+
+    <h3>Servicios que puedo ofrecerte</h3>
+    <ul>
+      <li><strong>Asesoría en Sistemas Integrados de Gestión:</strong> Implementación, auditoría y mejora de sistemas bajo normas ISO (9001, 14001, 45001).</li>
+      <li><strong>Capacitación Empresarial:</strong> Formación práctica para equipos en temas de calidad, medio ambiente y SST.</li>
+      <li><strong>Clases de Inglés Profesional:</strong> Enfoque en inglés de negocios, técnico y conversacional.</li>
+      <li><strong>Consultoría Estratégica:</strong> Acompañamiento para optimizar procesos y fortalecer la cultura organizacional.</li>
+    </ul>
+
+    <p class="mensaje-final">
+      ¿Estás listo para llevar tu empresa o tu perfil profesional al siguiente nivel?<br />
+      <em>Contáctame y trabajemos juntos.</em>
+    </p>
+  </div>
+</div>
+
+
+
+<h1 class="nuestros-servicios">COMO TE PUEDO AYUDAR </h1>
+
+<div class="servicios-auditoria">
+ <div id="auditoria" class="servicio">
+  <h1>Auditoría de Sistemas de Gestión</h1>
+  <div class="about-content">
+    <img src="images/auditoria.jpg" alt="Auditoria">
+    <p> Realizo diagnósticos y auditorías internas sobre normas como ISO 9001 (calidad), ISO 14001 (medio ambiente), ISO 45001 (seguridad y salud en el trabajo), entre otras. Ayudo a identificar brechas, riesgos y oportunidades de mejora, fortaleciendo la cultura organizacional y el cumplimiento regulatorio.</p>
+   </div>
+  </div>
+
+
+ <div id="implementacion" class="servicio">
+  <h1>Implementación de sistemas integrados</h1>
+   <div class="about-content">
+    <img src="images/implementacion.jpg" alt="implementacion">
+    <p>Acompaño a tu organización en la creación, ajuste o mantenimiento de sistemas integrados de gestión, incluyendo documentación, indicadores, formación y preparación para auditorías externas. Esto facilita la sostenibilidad de los procesos y mejora la imagen ante clientes, proveedores y entes de control.</p>
+   </div>
+ </div>
+
+ <div id="formacion" class="servicio">
+  <h1>Formación en competencias empresariales </h1>
+   <div class="about-content">
+    <img src="images/entrenamiento.jpg" alt="entrenamiento">
+    <p>Capacitación práctica en herramientas clave como Power BI y Excel avanzado para la visualización y análisis de datos. Además, brindo formación en <strong>inglés empresarial</strong> orientado a contextos profesionales, reuniones, correos y negociaciones internacionales. </p>
+   </div>
+ </div>
+</div>
+
+  <!-- FIREBASE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, query, where, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAGpefaI4KKoUzKbmAUp_QHH1QCJJon6Dg",
+      authDomain: "agendapatio-bd75e.firebaseapp.com",
+      projectId: "agendapatio-bd75e",
+      storageBucket: "agendapatio-bd75e.appspot.com",
+      messagingSenderId: "2629668570",
+      appId: "1:2629668570:web:13ac210ecf525e09a99fe3",
+      measurementId: "G-E6XPFLQVQR"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+ window.agendarCita = async () => {
+  const transportadora = document.getElementById("transportadora").value.trim();
+  const conductor = document.getElementById("conductor").value.trim();
+  const placa = document.getElementById("placa").value.trim();
+  const fecha = document.getElementById("fecha").value;
+  const franja = document.getElementById("franja").value;
+
+  const success = document.getElementById("successMessage");
+  const error = document.getElementById("errorMessage");
+
+  // Oculta mensajes previos
+  success.style.display = "none";
+  error.style.display = "none";
+
+  if (!transportadora || !conductor || !placa || !fecha || !franja) {
+    alert("Por favor completa todos los campos.");
+    return;
+  }
+
+  const citasRef = collection(db, "citas");
+  const q = query(citasRef, where("fecha", "==", fecha), where("franjaHoraria", "==", franja));
+  const snapshot = await getDocs(q);
+
+  if (!snapshot.empty) {
+    error.style.display = "flex";
+    return;
+  }
+
+  await addDoc(citasRef, {
+    transportadora,
+    conductor,
+    placa,
+    fecha,
+    franjaHoraria: franja
+  });
+
+  success.style.display = "flex";
+  limpiarFormulario();
+
+  // Oculta mensaje de éxito tras 3 segundos
+  setTimeout(() => {
+    success.style.display = "none";
+  }, 3000);
+};
+
+    function mostrarMensaje() {
+      const mensaje = document.getElementById("mensajeExito");
+      mensaje.style.display = "block";
+      setTimeout(() => mensaje.style.display = "none", 3000);
+    }
+
+    function limpiarFormulario() {
+      document.getElementById("transportadora").value = "";
+      document.getElementById("conductor").value = "";
+      document.getElementById("placa").value = "";
+      document.getElementById("fecha").value = "";
+      document.getElementById("franja").value = "";
+    }
+
+    window.aceptarNormas = () => {
+      document.getElementById("modalNormas").style.display = "none";
+      document.getElementById("formularioCitas").style.display = "block";
+    };
+  </script>
+<script>
+  function toggleMenu() {
+    const nav = document.getElementById("nav");
+    nav.classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>
+
+

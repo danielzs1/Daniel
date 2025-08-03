@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto - Daniel Zabala</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <header>
+    <div id="logo">
+      <img src="images/Daniel_Zabala__logo-removebg-preview.png" alt="Logo">
+    </div>
+    <i id="menu-toggle" class="fas fa-bars"></i>
+    <nav id="menu">
+      <a href="index.html">Inicio</a>
+    </nav>
+  </header>
+
+  <div class="formulario-container">
+    <form id="formularioContacto">
+      <h2>Contáctame</h2>
+      <p class="intro">¿Tienes preguntas, deseas clases de inglés o asesoría en sistemas de gestión empresarial? Completa el formulario y estaré encantado de ayudarte.</p>
+
+      <input type="text" placeholder="Nombre completo" required>
+      <input type="email" placeholder="Correo electrónico" required>
+      <input type="tel" placeholder="Teléfono (opcional)">
+      <textarea placeholder="Escribe tu mensaje..." rows="5" required></textarea>
+
+      <button type="submit">Enviar mensaje</button>
+
+      <div id="successMessage"><span class="icon-azul">✔</span> Mensaje enviado correctamente.</div>
+      <div id="errorMessage"><span class="icon-roja">✖</span> Error al enviar el mensaje.</div>
+
+      <div class="redes-contacto">
+        <a href="https://www.linkedin.com/in/daniel-zabala-solano-950a61122" target="_blank" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i> Conéctate en LinkedIn
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("menu-toggle").addEventListener("click", function () {
+      document.getElementById("menu").classList.toggle("show");
+    });
+
+    window.addEventListener("scroll", function () {
+      document.querySelector("header").classList.toggle("scrolled", window.scrollY > 0);
+    });
+  </script>
+</body>
+</html>
